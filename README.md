@@ -1,1 +1,0 @@
-# DIOcoin-ERC20-Contract

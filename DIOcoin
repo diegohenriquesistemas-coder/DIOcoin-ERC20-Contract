@@ -1,0 +1,62 @@
+# 🪙 DIOcoin: Implementação do Padrão ERC-20 em Solidity
+
+Este repositório contém o código-fonte do **DIOcoin**, um token de criptomoeda que implementa o padrão fundamental **ERC-20** na rede Ethereum.
+
+O projeto foi desenvolvido como parte do bootcamp (mencione o bootcamp, se souber o nome) da **Digital Innovation One (DIO)**.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+* **Linguagem de Contrato:** Solidity (`pragma solidity ^0.8.0;`)
+* **Padrão:** ERC-20
+* **Ambiente de Desenvolvimento:** Remix IDE
+* **Rede de Teste:** Ganache (Geth Testnet 1337)
+* **Gerenciamento de Conta:** MetaMask
+
+## 🔍 Detalhes do Contrato (`DIOcoin.sol`)
+
+O `DIOcoin` é um contrato inteligente que segue rigorosamente a interface `IERC20`, garantindo a compatibilidade com todas as carteiras e DApps do ecossistema Ethereum.
+
+### Especificações do Token
+
+| Nome do Token | Símbolo | Decimais | Suprimento Total (Initial Supply) |
+| :--- | :--- | :--- | :--- |
+| DIO coin | DIO | 18 | 10 Ether (10.000.000.000.000.000.000 de unidades) |
+
+### 🧩 Funções ERC-20 Implementadas
+
+O contrato implementa todas as 6 funções obrigatórias do padrão:
+
+#### Funções de Leitura (`view` / Consulta)
+
+| Função | Descrição |
+| :--- | :--- |
+| `totalSupply()` | Retorna o número total de tokens que existem (10 Ether). |
+| `balanceOf(address tokenOwner)` | Retorna o saldo de tokens do endereço especificado. |
+| `allowance(address owner, address delegate)` | Retorna quantos tokens o `delegate` pode gastar em nome do `owner`. |
+
+#### Funções de Escrita (Transações)
+
+| Função | Descrição |
+| :--- | :--- |
+| `transfer(address receiver, uint256 numTokens)` | Move tokens do endereço que chama a função (`msg.sender`) para o `receiver`. |
+| `approve(address delegate, uint256 numTokens)` | Autoriza um `delegate` a gastar a quantia especificada de tokens do `msg.sender`. |
+| `transferFrom(address owner, address buyer, uint256 numTokens)` | Permite que um `delegate` (o `msg.sender`) mova tokens de um `owner` para um `buyer`, utilizando a permissão definida pelo `approve`. |
+
+## ⚙️ Como Implantar e Testar
+
+1.  **Instalar e Iniciar o Ganache:** Baixe e inicie o Ganache (ou seu novo Workspace).
+2.  **Conectar o Remix:** Abra o Remix, selecione o ambiente **Injected Provider (MetaMask)** e conecte-o à sua rede local do Ganache.
+3.  **Compilar:** Compile o `DIOcoin.sol` na versão `0.8.0` ou superior.
+4.  **Implantar:** Na aba "Deploy & Run Transactions", selecione o contrato `DIOcoin` e clique em **Deploy**.
+5.  **Interagir:** Após a implantação, utilize as funções na seção "Deployed Contracts" para testar:
+    * Verifique `totalSupply()`.
+    * Verifique `balanceOf()` da sua conta.
+    * Teste a função `transfer()` para outra conta.
+
+---
+
+## 👨‍💻 Contato
+
+Desenvolvido por: [diegohenriquesistemas-coder]
